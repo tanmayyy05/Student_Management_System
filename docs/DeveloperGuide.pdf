@@ -1,0 +1,288 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R 7 0 R 9 0 R] /Count 3 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Length 2253 >>
+stream
+BT
+/F1 18 Tf
+50 790 Td
+(Student Management System Developer Guide) Tj
+/F1 10 Tf
+0 -28 Td
+(Developer Guide) Tj
+0 -16 Td
+() Tj
+0 -16 Td
+(Backend Folders) Tj
+0 -16 Td
+() Tj
+0 -16 Td
+(src/config stores environment and database setup. env.js reads process variables and) Tj
+0 -16 Td
+(applies local defaults. database.js creates the PostgreSQL connection pool.) Tj
+0 -16 Td
+() Tj
+0 -16 Td
+(src/routes maps HTTP methods and paths to validation and controllers.) Tj
+0 -16 Td
+() Tj
+0 -16 Td
+(src/validations contains expressvalidator chains for students, marks, route params,) Tj
+0 -16 Td
+(pagination, sorting, and query filters.) Tj
+0 -16 Td
+() Tj
+0 -16 Td
+(src/controllers handles request and response translation. Controllers do not contain) Tj
+0 -16 Td
+(SQL.) Tj
+0 -16 Td
+() Tj
+0 -16 Td
+(src/services contains business rules. Student services enforce unique emails and) Tj
+0 -16 Td
+(notfound handling. Mark services verify the student exists before creating marks.) Tj
+0 -16 Td
+() Tj
+0 -16 Td
+(src/repositories contains SQL queries and row mapping. This is the only backend layer) Tj
+0 -16 Td
+(that talks directly to PostgreSQL.) Tj
+0 -16 Td
+() Tj
+0 -16 Td
+(src/middlewares contains validation, notfound, and global error handlers.) Tj
+0 -16 Td
+() Tj
+0 -16 Td
+(src/utils contains shared helpers for API responses, pagination, and typed API errors.) Tj
+0 -16 Td
+() Tj
+0 -16 Td
+(src/docs contains Swagger setup.) Tj
+0 -16 Td
+() Tj
+0 -16 Td
+(Backend Request Lifecycle) Tj
+0 -16 Td
+() Tj
+0 -16 Td
+(1. A request enters server.js and app.js.) Tj
+0 -16 Td
+(2. Express applies security, CORS, JSON parsing, and logging middleware.) Tj
+0 -16 Td
+(3. The route matches the endpoint.) Tj
+0 -16 Td
+(4. expressvalidator checks body, params, and query values.) Tj
+0 -16 Td
+(5. The controller calls the service.) Tj
+0 -16 Td
+(6. The service applies business rules and calls repositories.) Tj
+0 -16 Td
+(7. The repository executes SQL through the shared pg pool.) Tj
+0 -16 Td
+(8. The controller returns a standard JSON success response.) Tj
+0 -16 Td
+(9. Errors are passed to the global error handler.) Tj
+0 -16 Td
+() Tj
+0 -16 Td
+(Controller Flow) Tj
+0 -16 Td
+() Tj
+0 -16 Td
+(Controllers are intentionally thin. For example, studentController.listStudents reads) Tj
+0 -16 Td
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 4 0 R >>
+endobj
+6 0 obj
+<< /Length 2066 >>
+stream
+BT
+/F1 18 Tf
+50 790 Td
+(Student Management System Developer Guide continued) Tj
+/F1 10 Tf
+0 -28 Td
+(query params, asks the service for students, and returns { success, message, data,) Tj
+0 -16 Td
+(pagination }.) Tj
+0 -16 Td
+() Tj
+0 -16 Td
+(Service Flow) Tj
+0 -16 Td
+() Tj
+0 -16 Td
+(Services protect business behavior. createStudent checks that email is unique before) Tj
+0 -16 Td
+(insert. deleteStudent verifies the student exists before deleting. createMark verifies) Tj
+0 -16 Td
+(the student exists before inserting marks.) Tj
+0 -16 Td
+() Tj
+0 -16 Td
+(Repository Flow) Tj
+0 -16 Td
+() Tj
+0 -16 Td
+(Repositories prepare SQL statements with parameterized queries. They never interpolate) Tj
+0 -16 Td
+(user input directly except for whitelisted sort column names. This keeps pagination and) Tj
+0 -16 Td
+(sorting flexible without exposing SQL injection risks.) Tj
+0 -16 Td
+() Tj
+0 -16 Td
+(Database Flow) Tj
+0 -16 Td
+() Tj
+0 -16 Td
+(students stores the core profile. marks stores many academic records per student. The) Tj
+0 -16 Td
+(foreign key uses cascade delete, so removing a student automatically removes dependent) Tj
+0 -16 Td
+(marks.) Tj
+0 -16 Td
+() Tj
+0 -16 Td
+(Frontend Folders) Tj
+0 -16 Td
+() Tj
+0 -16 Td
+(src/routes defines application routes.) Tj
+0 -16 Td
+() Tj
+0 -16 Td
+(src/layouts contains the persistent dashboard shell.) Tj
+0 -16 Td
+() Tj
+0 -16 Td
+(src/pages contains workflow screens: dashboard, students list, student form, and student) Tj
+0 -16 Td
+(details.) Tj
+0 -16 Td
+() Tj
+0 -16 Td
+(src/components contains reusable UI components: button, input, select, table, modal,) Tj
+0 -16 Td
+(pagination, loader, toast, card, badge, empty state, and error state.) Tj
+0 -16 Td
+() Tj
+0 -16 Td
+(src/services contains Axios API calls and error formatting.) Tj
+0 -16 Td
+() Tj
+0 -16 Td
+(src/hooks contains shared React hooks such as debounced search.) Tj
+0 -16 Td
+() Tj
+0 -16 Td
+(src/utils contains formatting helpers.) Tj
+0 -16 Td
+() Tj
+0 -16 Td
+(Frontend Request Flow) Tj
+0 -16 Td
+() Tj
+0 -16 Td
+(1. A page calls a function from services/api.js.) Tj
+0 -16 Td
+ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 6 0 R >>
+endobj
+8 0 obj
+<< /Length 1422 >>
+stream
+BT
+/F1 18 Tf
+50 790 Td
+(Student Management System Developer Guide continued) Tj
+/F1 10 Tf
+0 -28 Td
+(2. Axios sends the request to the backend base URL.) Tj
+0 -16 Td
+(3. The page stores loading, data, and error state.) Tj
+0 -16 Td
+(4. Reusable components render the correct state.) Tj
+0 -16 Td
+(5. Toast notifications report successful writes and API errors.) Tj
+0 -16 Td
+() Tj
+0 -16 Td
+(State Management Flow) Tj
+0 -16 Td
+() Tj
+0 -16 Td
+(Local component state is enough for this assessment because workflows are direct and) Tj
+0 -16 Td
+(scoped. Dashboard state, list filters, pagination, form fields, and modal state live in) Tj
+0 -16 Td
+(the page that owns the workflow.) Tj
+0 -16 Td
+() Tj
+0 -16 Td
+(Major Files) Tj
+0 -16 Td
+() Tj
+0 -16 Td
+(backend/src/app.js: Express app composition.) Tj
+0 -16 Td
+(backend/src/repositories/studentRepository.js: student SQL, pagination, and academic) Tj
+0 -16 Td
+(summary aggregation.) Tj
+0 -16 Td
+(backend/src/services/studentService.js: student business rules.) Tj
+0 -16 Td
+(backend/src/middlewares/errorHandler.js: consistent error output.) Tj
+0 -16 Td
+(frontend/src/pages/StudentsList.jsx: search, sort, pagination, table actions, delete) Tj
+0 -16 Td
+(modal.) Tj
+0 -16 Td
+(frontend/src/pages/StudentDetails.jsx: student profile, marks table, marks modal) Tj
+0 -16 Td
+(operations.) Tj
+0 -16 Td
+(frontend/src/components/Toast.jsx: global toast provider.) Tj
+0 -16 Td
+() Tj
+0 -16 Td
+ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 8 0 R >>
+endobj
+xref
+0 10
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000127 00000 n 
+0000000197 00000 n 
+0000002502 00000 n 
+0000002628 00000 n 
+0000004746 00000 n 
+0000004872 00000 n 
+0000006346 00000 n 
+trailer
+<< /Size 10 /Root 1 0 R >>
+startxref
+6472
+%%EOF

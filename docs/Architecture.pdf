@@ -1,0 +1,145 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R 7 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Length 1703 >>
+stream
+BT
+/F1 18 Tf
+50 790 Td
+(Student Management System Architecture) Tj
+/F1 10 Tf
+0 -28 Td
+(Architecture) Tj
+0 -16 Td
+() Tj
+0 -16 Td
+(System Architecture) Tj
+0 -16 Td
+() Tj
+0 -16 Td
+() Tj
+0 -16 Td
+(The system is split into a React frontend, an Express backend, and a PostgreSQL) Tj
+0 -16 Td
+(database. The frontend never talks to the database directly. All reads and writes pass) Tj
+0 -16 Td
+(through validated REST endpoints.) Tj
+0 -16 Td
+() Tj
+0 -16 Td
+(Backend Architecture) Tj
+0 -16 Td
+() Tj
+0 -16 Td
+() Tj
+0 -16 Td
+(Routes define API entry points. Controllers translate HTTP input and output. Services) Tj
+0 -16 Td
+(own business rules such as unique email checks and record existence checks. Repositories) Tj
+0 -16 Td
+(own SQL and database mapping. Middleware handles validation failures, notfound routes,) Tj
+0 -16 Td
+(and consistent error responses.) Tj
+0 -16 Td
+() Tj
+0 -16 Td
+(Frontend Architecture) Tj
+0 -16 Td
+() Tj
+0 -16 Td
+() Tj
+0 -16 Td
+(Pages contain workflow logic. Components provide reusable UI primitives such as buttons,) Tj
+0 -16 Td
+(tables, modals, pagination, loaders, and states. The API module centralizes Axios calls) Tj
+0 -16 Td
+(and error formatting.) Tj
+0 -16 Td
+() Tj
+0 -16 Td
+(Database Architecture) Tj
+0 -16 Td
+() Tj
+0 -16 Td
+() Tj
+0 -16 Td
+(The schema keeps student profile data separate from mark records. Cascade delete keeps) Tj
+0 -16 Td
+(the database consistent when a student record is removed.) Tj
+0 -16 Td
+() Tj
+0 -16 Td
+(API Flow) Tj
+0 -16 Td
+() Tj
+0 -16 Td
+() Tj
+0 -16 Td
+(Pagination Flow) Tj
+0 -16 Td
+() Tj
+0 -16 Td
+() Tj
+0 -16 Td
+(Error Handling Flow) Tj
+0 -16 Td
+() Tj
+0 -16 Td
+() Tj
+0 -16 Td
+(Deployment Architecture) Tj
+0 -16 Td
+() Tj
+0 -16 Td
+() Tj
+0 -16 Td
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 4 0 R >>
+endobj
+6 0 obj
+<< /Length 238 >>
+stream
+BT
+/F1 18 Tf
+50 790 Td
+(Student Management System Architecture continued) Tj
+/F1 10 Tf
+0 -28 Td
+(Vercel hosts the static React build. Render runs the Node API. Neon provides managed) Tj
+0 -16 Td
+(PostgreSQL.) Tj
+0 -16 Td
+() Tj
+0 -16 Td
+ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 6 0 R >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000191 00000 n 
+0000001946 00000 n 
+0000002072 00000 n 
+0000002361 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R >>
+startxref
+2487
+%%EOF

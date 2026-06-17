@@ -1,0 +1,103 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Student Management System API",
+    "version": "1.0.0",
+    "description": "REST API for student and marks management."
+  },
+  "servers": [
+    {
+      "url": "http://localhost:5000"
+    }
+  ],
+  "paths": {
+    "/api/health": {
+      "get": {
+        "summary": "Health check",
+        "responses": {
+          "200": {
+            "description": "API is healthy"
+          }
+        }
+      }
+    },
+    "/api/students": {
+      "get": {
+        "summary": "List students with pagination",
+        "responses": {
+          "200": {
+            "description": "Students fetched successfully"
+          }
+        }
+      },
+      "post": {
+        "summary": "Create student",
+        "responses": {
+          "201": {
+            "description": "Student created successfully"
+          },
+          "422": {
+            "description": "Validation failed"
+          }
+        }
+      }
+    },
+    "/api/students/{id}": {
+      "get": {
+        "summary": "Get student",
+        "responses": {
+          "200": {
+            "description": "Student fetched successfully"
+          },
+          "404": {
+            "description": "Student not found"
+          }
+        }
+      },
+      "put": {
+        "summary": "Update student",
+        "responses": {
+          "200": {
+            "description": "Student updated successfully"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete student",
+        "responses": {
+          "200": {
+            "description": "Student deleted successfully"
+          }
+        }
+      }
+    },
+    "/api/marks": {
+      "post": {
+        "summary": "Create mark",
+        "responses": {
+          "201": {
+            "description": "Mark created successfully"
+          }
+        }
+      }
+    },
+    "/api/marks/{id}": {
+      "put": {
+        "summary": "Update mark",
+        "responses": {
+          "200": {
+            "description": "Mark updated successfully"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete mark",
+        "responses": {
+          "200": {
+            "description": "Mark deleted successfully"
+          }
+        }
+      }
+    }
+  }
+}

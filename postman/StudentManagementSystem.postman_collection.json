@@ -1,0 +1,106 @@
+{
+  "info": {
+    "name": "Student Management System",
+    "description": "Postman collection for the Student Management System REST API.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000/api"
+    },
+    {
+      "key": "studentId",
+      "value": "1"
+    },
+    {
+      "key": "markId",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/health"
+      }
+    },
+    {
+      "name": "List Students",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/students?page=1&limit=10&sortBy=created_at&sortOrder=desc"
+      }
+    },
+    {
+      "name": "Create Student",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"full_name\": \"Priya Nair\",\n  \"email\": \"priya.nair@example.com\",\n  \"phone\": \"+91 9444455555\",\n  \"age\": 20,\n  \"gender\": \"Female\"\n}"
+        },
+        "url": "{{baseUrl}}/students"
+      }
+    },
+    {
+      "name": "Get Student",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/students/{{studentId}}"
+      }
+    },
+    {
+      "name": "Update Student",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"full_name\": \"Priya Nair\",\n  \"email\": \"priya.nair@example.com\",\n  \"phone\": \"+91 9444455555\",\n  \"age\": 21,\n  \"gender\": \"Female\"\n}"
+        },
+        "url": "{{baseUrl}}/students/{{studentId}}"
+      }
+    },
+    {
+      "name": "Delete Student",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/students/{{studentId}}"
+      }
+    },
+    {
+      "name": "Create Mark",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"student_id\": 1,\n  \"subject_name\": \"Database Systems\",\n  \"marks_obtained\": 88,\n  \"total_marks\": 100\n}"
+        },
+        "url": "{{baseUrl}}/marks"
+      }
+    },
+    {
+      "name": "Update Mark",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"subject_name\": \"Database Systems\",\n  \"marks_obtained\": 91,\n  \"total_marks\": 100\n}"
+        },
+        "url": "{{baseUrl}}/marks/{{markId}}"
+      }
+    },
+    {
+      "name": "Delete Mark",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/marks/{{markId}}"
+      }
+    }
+  ]
+}
